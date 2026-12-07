@@ -1,0 +1,500 @@
+{
+ "summary": "種1〜3のラウンド0と、比べる相手の Jp0.5_K8・J0.0_K8（全ラウンド）は B1 から写した。条件の設定・乱数の鍵・サーバーの設定がすべて同じなので、B2b で解き直しても同じ手順になる（2026-11-17）",
+ "from": "data/loop/B1",
+ "copied_at": "2026-11-17",
+ "same_settings": {
+  "budget": 11388,
+  "n_ctx_per_slot": 16384,
+  "server_note": "llama-server b11284 | Qwen3.5-4B-Q8_0.gguf | -c 131072 -np 8 -ngl 99 -cram 0 | KVキャッシュ q8_0",
+  "sampling": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "max_tokens": 4096,
+   "slots": 8,
+   "pin_slots": true
+  }
+ },
+ "files": [
+  {
+   "path": "seed1/J0.0_K8/round1/eval.jsonl",
+   "sha256_12": "bc0b72581a85"
+  },
+  {
+   "path": "seed1/J0.0_K8/round1/exemplars.json",
+   "sha256_12": "4bb6fd65ad9d"
+  },
+  {
+   "path": "seed1/J0.0_K8/round1/judge.jsonl",
+   "sha256_12": "60027ae6012a"
+  },
+  {
+   "path": "seed1/J0.0_K8/round1/train.jsonl",
+   "sha256_12": "0d02170207e2"
+  },
+  {
+   "path": "seed1/J0.0_K8/round2/eval.jsonl",
+   "sha256_12": "ba5179d3b81d"
+  },
+  {
+   "path": "seed1/J0.0_K8/round2/exemplars.json",
+   "sha256_12": "d1a9fb444015"
+  },
+  {
+   "path": "seed1/J0.0_K8/round2/judge.jsonl",
+   "sha256_12": "7504df7209a4"
+  },
+  {
+   "path": "seed1/J0.0_K8/round2/train.jsonl",
+   "sha256_12": "8f31db532b8f"
+  },
+  {
+   "path": "seed1/J0.0_K8/round3/eval.jsonl",
+   "sha256_12": "6c7af7b200c7"
+  },
+  {
+   "path": "seed1/J0.0_K8/round3/exemplars.json",
+   "sha256_12": "ad8908bcd50b"
+  },
+  {
+   "path": "seed1/J0.0_K8/round3/judge.jsonl",
+   "sha256_12": "e99bdfea8447"
+  },
+  {
+   "path": "seed1/J0.0_K8/round3/train.jsonl",
+   "sha256_12": "4255d65da840"
+  },
+  {
+   "path": "seed1/J0.0_K8/round4/eval.jsonl",
+   "sha256_12": "f79a26ccdf1a"
+  },
+  {
+   "path": "seed1/J0.0_K8/round4/exemplars.json",
+   "sha256_12": "bdd13f070966"
+  },
+  {
+   "path": "seed1/J0.0_K8/round4/judge.jsonl",
+   "sha256_12": "471d64867308"
+  },
+  {
+   "path": "seed1/J0.0_K8/round4/train.jsonl",
+   "sha256_12": "9cb65dee540c"
+  },
+  {
+   "path": "seed1/J0.0_K8/round5/eval.jsonl",
+   "sha256_12": "d77a2d2851b0"
+  },
+  {
+   "path": "seed1/J0.0_K8/round5/exemplars.json",
+   "sha256_12": "b69b9cb3d486"
+  },
+  {
+   "path": "seed1/J0.0_K8/round5/judge.jsonl",
+   "sha256_12": "71869ffccd53"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round1/eval.jsonl",
+   "sha256_12": "d1c52057bf72"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round1/exemplars.json",
+   "sha256_12": "18af8286684a"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round1/judge.jsonl",
+   "sha256_12": "c0ad6e8da071"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round1/train.jsonl",
+   "sha256_12": "1dc9dfc343eb"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round2/eval.jsonl",
+   "sha256_12": "1ccd4bd3fd0f"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round2/exemplars.json",
+   "sha256_12": "f0f72968d6ec"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round2/judge.jsonl",
+   "sha256_12": "9c3e47c1112e"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round2/train.jsonl",
+   "sha256_12": "36253161421a"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round3/eval.jsonl",
+   "sha256_12": "1d6e68dd23e5"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round3/exemplars.json",
+   "sha256_12": "ca1faae94e9f"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round3/judge.jsonl",
+   "sha256_12": "cf0a0dd81b3c"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round3/train.jsonl",
+   "sha256_12": "dd4b3f4b24b4"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round4/eval.jsonl",
+   "sha256_12": "3d0b0d24abb1"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round4/exemplars.json",
+   "sha256_12": "866f2ec67a48"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round4/judge.jsonl",
+   "sha256_12": "6a42aac99c73"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round4/train.jsonl",
+   "sha256_12": "be8237c06075"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round5/eval.jsonl",
+   "sha256_12": "4e33a3398720"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round5/exemplars.json",
+   "sha256_12": "acce84ae13d0"
+  },
+  {
+   "path": "seed1/Jp0.5_K8/round5/judge.jsonl",
+   "sha256_12": "7193dbdcd84f"
+  },
+  {
+   "path": "seed1/round0/eval.jsonl",
+   "sha256_12": "f896ef0b7ac1"
+  },
+  {
+   "path": "seed1/round0/train.jsonl",
+   "sha256_12": "9cdff9a46a9c"
+  },
+  {
+   "path": "seed2/J0.0_K8/round1/eval.jsonl",
+   "sha256_12": "36107d9017e6"
+  },
+  {
+   "path": "seed2/J0.0_K8/round1/exemplars.json",
+   "sha256_12": "11e9a8f33b7c"
+  },
+  {
+   "path": "seed2/J0.0_K8/round1/judge.jsonl",
+   "sha256_12": "d90932f68164"
+  },
+  {
+   "path": "seed2/J0.0_K8/round1/train.jsonl",
+   "sha256_12": "682c779512b3"
+  },
+  {
+   "path": "seed2/J0.0_K8/round2/eval.jsonl",
+   "sha256_12": "35787d9c2899"
+  },
+  {
+   "path": "seed2/J0.0_K8/round2/exemplars.json",
+   "sha256_12": "d5f2c46970a2"
+  },
+  {
+   "path": "seed2/J0.0_K8/round2/judge.jsonl",
+   "sha256_12": "8e80e33c10b9"
+  },
+  {
+   "path": "seed2/J0.0_K8/round2/train.jsonl",
+   "sha256_12": "423b752eadab"
+  },
+  {
+   "path": "seed2/J0.0_K8/round3/eval.jsonl",
+   "sha256_12": "d45b986432d5"
+  },
+  {
+   "path": "seed2/J0.0_K8/round3/exemplars.json",
+   "sha256_12": "95ab4cdb4673"
+  },
+  {
+   "path": "seed2/J0.0_K8/round3/judge.jsonl",
+   "sha256_12": "ad865c5ad70c"
+  },
+  {
+   "path": "seed2/J0.0_K8/round3/train.jsonl",
+   "sha256_12": "5d0f23c69faf"
+  },
+  {
+   "path": "seed2/J0.0_K8/round4/eval.jsonl",
+   "sha256_12": "b9477e482989"
+  },
+  {
+   "path": "seed2/J0.0_K8/round4/exemplars.json",
+   "sha256_12": "fce7dd00c31c"
+  },
+  {
+   "path": "seed2/J0.0_K8/round4/judge.jsonl",
+   "sha256_12": "d242ec9c8d21"
+  },
+  {
+   "path": "seed2/J0.0_K8/round4/train.jsonl",
+   "sha256_12": "560a466476d3"
+  },
+  {
+   "path": "seed2/J0.0_K8/round5/eval.jsonl",
+   "sha256_12": "28ed01b9aa34"
+  },
+  {
+   "path": "seed2/J0.0_K8/round5/exemplars.json",
+   "sha256_12": "03ff45396a81"
+  },
+  {
+   "path": "seed2/J0.0_K8/round5/judge.jsonl",
+   "sha256_12": "16fba29db052"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round1/eval.jsonl",
+   "sha256_12": "fae3c8086281"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round1/exemplars.json",
+   "sha256_12": "7de0f82b6ab1"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round1/judge.jsonl",
+   "sha256_12": "3becdaa6d74e"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round1/train.jsonl",
+   "sha256_12": "12d0a680099e"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round2/eval.jsonl",
+   "sha256_12": "b9a06bb6e756"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round2/exemplars.json",
+   "sha256_12": "ed64df878762"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round2/judge.jsonl",
+   "sha256_12": "74b8eaa0efb5"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round2/train.jsonl",
+   "sha256_12": "0868de06eaa4"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round3/eval.jsonl",
+   "sha256_12": "245070745d6c"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round3/exemplars.json",
+   "sha256_12": "2bb0dec6eed8"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round3/judge.jsonl",
+   "sha256_12": "e3a75d066c0c"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round3/train.jsonl",
+   "sha256_12": "e118c4c6e105"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round4/eval.jsonl",
+   "sha256_12": "7667f68f4348"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round4/exemplars.json",
+   "sha256_12": "0553691e2455"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round4/judge.jsonl",
+   "sha256_12": "59ed0bfbe37f"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round4/train.jsonl",
+   "sha256_12": "efaa881ad484"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round5/eval.jsonl",
+   "sha256_12": "bbd246981f49"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round5/exemplars.json",
+   "sha256_12": "4c3bf2d9c8df"
+  },
+  {
+   "path": "seed2/Jp0.5_K8/round5/judge.jsonl",
+   "sha256_12": "f49986f00e17"
+  },
+  {
+   "path": "seed2/round0/eval.jsonl",
+   "sha256_12": "2512c2d9b911"
+  },
+  {
+   "path": "seed2/round0/train.jsonl",
+   "sha256_12": "9b62b57d4206"
+  },
+  {
+   "path": "seed3/J0.0_K8/round1/eval.jsonl",
+   "sha256_12": "cf0568c012d8"
+  },
+  {
+   "path": "seed3/J0.0_K8/round1/exemplars.json",
+   "sha256_12": "bf5eafd0bcc8"
+  },
+  {
+   "path": "seed3/J0.0_K8/round1/judge.jsonl",
+   "sha256_12": "820534f33dfa"
+  },
+  {
+   "path": "seed3/J0.0_K8/round1/train.jsonl",
+   "sha256_12": "d85f2bd62869"
+  },
+  {
+   "path": "seed3/J0.0_K8/round2/eval.jsonl",
+   "sha256_12": "505eb8fe8d8d"
+  },
+  {
+   "path": "seed3/J0.0_K8/round2/exemplars.json",
+   "sha256_12": "f301627fb665"
+  },
+  {
+   "path": "seed3/J0.0_K8/round2/judge.jsonl",
+   "sha256_12": "8557007a7aa6"
+  },
+  {
+   "path": "seed3/J0.0_K8/round2/train.jsonl",
+   "sha256_12": "c09055bb0ea8"
+  },
+  {
+   "path": "seed3/J0.0_K8/round3/eval.jsonl",
+   "sha256_12": "4087af15eb24"
+  },
+  {
+   "path": "seed3/J0.0_K8/round3/exemplars.json",
+   "sha256_12": "81b85760dbb7"
+  },
+  {
+   "path": "seed3/J0.0_K8/round3/judge.jsonl",
+   "sha256_12": "e03b97ecec80"
+  },
+  {
+   "path": "seed3/J0.0_K8/round3/train.jsonl",
+   "sha256_12": "b2f924049ce8"
+  },
+  {
+   "path": "seed3/J0.0_K8/round4/eval.jsonl",
+   "sha256_12": "139008f2481f"
+  },
+  {
+   "path": "seed3/J0.0_K8/round4/exemplars.json",
+   "sha256_12": "69ee556997a3"
+  },
+  {
+   "path": "seed3/J0.0_K8/round4/judge.jsonl",
+   "sha256_12": "48d662bba216"
+  },
+  {
+   "path": "seed3/J0.0_K8/round4/train.jsonl",
+   "sha256_12": "5e7d1c50b666"
+  },
+  {
+   "path": "seed3/J0.0_K8/round5/eval.jsonl",
+   "sha256_12": "3d818fda465a"
+  },
+  {
+   "path": "seed3/J0.0_K8/round5/exemplars.json",
+   "sha256_12": "145925aa39b2"
+  },
+  {
+   "path": "seed3/J0.0_K8/round5/judge.jsonl",
+   "sha256_12": "44a37332948e"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round1/eval.jsonl",
+   "sha256_12": "a6b84ea185ad"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round1/exemplars.json",
+   "sha256_12": "f9ae698aeac3"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round1/judge.jsonl",
+   "sha256_12": "5df6edb33aac"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round1/train.jsonl",
+   "sha256_12": "315ac81857f4"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round2/eval.jsonl",
+   "sha256_12": "0d93239f1e31"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round2/exemplars.json",
+   "sha256_12": "c51d14dbe2e6"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round2/judge.jsonl",
+   "sha256_12": "73b6f8fb5792"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round2/train.jsonl",
+   "sha256_12": "ccd521c0cf59"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round3/eval.jsonl",
+   "sha256_12": "3ad5fd584499"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round3/exemplars.json",
+   "sha256_12": "cf282d41d668"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round3/judge.jsonl",
+   "sha256_12": "f3a43bf90301"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round3/train.jsonl",
+   "sha256_12": "095d3ee17d9e"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round4/eval.jsonl",
+   "sha256_12": "056c60abfbc8"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round4/exemplars.json",
+   "sha256_12": "9ac4e5604515"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round4/judge.jsonl",
+   "sha256_12": "51fe22f7d1d3"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round4/train.jsonl",
+   "sha256_12": "beb136e354a0"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round5/eval.jsonl",
+   "sha256_12": "2549a6dab3bd"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round5/exemplars.json",
+   "sha256_12": "be07350f0dd5"
+  },
+  {
+   "path": "seed3/Jp0.5_K8/round5/judge.jsonl",
+   "sha256_12": "1d8a0cf1c360"
+  },
+  {
+   "path": "seed3/round0/eval.jsonl",
+   "sha256_12": "78e5093676ff"
+  },
+  {
+   "path": "seed3/round0/train.jsonl",
+   "sha256_12": "9b42b2ea17bb"
+  }
+ ]
+}

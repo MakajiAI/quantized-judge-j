@@ -1,0 +1,128 @@
+{
+ "summary": "種1のラウンド0（学習用・評価用）と、Jp1.0_K8・Jm1.0_K8 のラウンド1〜3（評価用）・ラウンド1〜2（学習用）は B0 から写した。条件の設定・乱数の鍵・サーバーの設定がすべて同じなので、B1 で解き直しても同じ手順になる（2026-10-26）",
+ "from": "data/loop/B0",
+ "copied_at": "2026-10-26",
+ "same_settings": {
+  "budget": 11388,
+  "n_ctx_per_slot": 16384,
+  "server_note": "llama-server b11284 | Qwen3.5-4B-Q8_0.gguf | -c 131072 -np 8 -ngl 99 -cram 0 | KVキャッシュ q8_0",
+  "sampling": {
+   "temperature": 0.7,
+   "top_p": 0.8,
+   "top_k": 20,
+   "max_tokens": 4096,
+   "slots": 8,
+   "pin_slots": true
+  },
+  "conditions": {
+   "Jp1.0_K8": {
+    "kind": "uniform",
+    "J": 1.0,
+    "K": 8
+   },
+   "Jm1.0_K8": {
+    "kind": "uniform",
+    "J": -1.0,
+    "K": 8
+   }
+  }
+ },
+ "files": [
+  {
+   "path": "seed1/Jm1.0_K8/round1/eval.jsonl",
+   "sha256_12": "e9b3a0dc936c"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round1/exemplars.json",
+   "sha256_12": "4b3a7e79523e"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round1/judge.jsonl",
+   "sha256_12": "dc405e82f9fb"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round1/train.jsonl",
+   "sha256_12": "e0b1c9978cd8"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round2/eval.jsonl",
+   "sha256_12": "a08cca8b253e"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round2/exemplars.json",
+   "sha256_12": "ba5cee67da63"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round2/judge.jsonl",
+   "sha256_12": "1af66bd64497"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round2/train.jsonl",
+   "sha256_12": "1ccca2c725ac"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round3/eval.jsonl",
+   "sha256_12": "824a7d1cf10d"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round3/exemplars.json",
+   "sha256_12": "2e7d0759ad11"
+  },
+  {
+   "path": "seed1/Jm1.0_K8/round3/judge.jsonl",
+   "sha256_12": "bd0e10054770"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round1/eval.jsonl",
+   "sha256_12": "2636f37eb282"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round1/exemplars.json",
+   "sha256_12": "a7ffdf49b395"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round1/judge.jsonl",
+   "sha256_12": "b4999c24b04b"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round1/train.jsonl",
+   "sha256_12": "272fe397bd1c"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round2/eval.jsonl",
+   "sha256_12": "4f38507a9098"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round2/exemplars.json",
+   "sha256_12": "f8edebf94f21"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round2/judge.jsonl",
+   "sha256_12": "2fb58a05d71a"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round2/train.jsonl",
+   "sha256_12": "2df2369e1d6f"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round3/eval.jsonl",
+   "sha256_12": "65a4093fb474"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round3/exemplars.json",
+   "sha256_12": "ed4d0210cc5a"
+  },
+  {
+   "path": "seed1/Jp1.0_K8/round3/judge.jsonl",
+   "sha256_12": "2b3da717d976"
+  },
+  {
+   "path": "seed1/round0/eval.jsonl",
+   "sha256_12": "f896ef0b7ac1"
+  },
+  {
+   "path": "seed1/round0/train.jsonl",
+   "sha256_12": "9cdff9a46a9c"
+  }
+ ]
+}

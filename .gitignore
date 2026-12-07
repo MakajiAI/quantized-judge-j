@@ -1,0 +1,13 @@
+# 大きいもの・作り直せるもの
+tools/
+models/hf/
+logs/
+__pycache__/
+*.pyc
+# 個人用のメモ（Claude Code）
+CLAUDE.local.md
+# 公開しないもの（2026-12-07）
+# Claude への引き継ぎメモ（手元だけに残す）
+CLAUDE.md
+# Qiita の下書き（2026-12-20 の公開までは載せない）
+docs/qiita/

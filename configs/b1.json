@@ -1,0 +1,13 @@
+{
+  "name": "B1",
+  "description": "段階B 本番1（案B、2026-10-26 に見直し）：まんべんなく J ∈ {+1, +0.5, 0, −0.5, −1} × K=8 × 種3つ × お手本ありのラウンド5回。ループの向き（R1 からの傾き）と、同じラウンドの J=0 との差を測る",
+  "seeds": [1, 2, 3],
+  "rounds": 5,
+  "conditions": [
+    {"id": "Jp1.0_K8", "judge": {"kind": "uniform", "J": 1.0}, "K": 8},
+    {"id": "Jp0.5_K8", "judge": {"kind": "uniform", "J": 0.5}, "K": 8},
+    {"id": "J0.0_K8", "judge": {"kind": "uniform", "J": 0.0}, "K": 8},
+    {"id": "Jm0.5_K8", "judge": {"kind": "uniform", "J": -0.5}, "K": 8},
+    {"id": "Jm1.0_K8", "judge": {"kind": "uniform", "J": -1.0}, "K": 8}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "B0",
+  "description": "段階B 予備実験：お手本がどれだけ効くか（正しいお手本だけ／くじ引き／間違ったお手本だけ）と、お手本の数 K=4 と 8 の比較",
+  "seeds": [1],
+  "rounds": 3,
+  "conditions": [
+    {"id": "Jp1.0_K4", "judge": {"kind": "uniform", "J": 1.0}, "K": 4},
+    {"id": "J0.0_K4", "judge": {"kind": "uniform", "J": 0.0}, "K": 4},
+    {"id": "Jm1.0_K4", "judge": {"kind": "uniform", "J": -1.0}, "K": 4},
+    {"id": "Jp1.0_K8", "judge": {"kind": "uniform", "J": 1.0}, "K": 8},
+    {"id": "Jm1.0_K8", "judge": {"kind": "uniform", "J": -1.0}, "K": 8}
+  ]
+}

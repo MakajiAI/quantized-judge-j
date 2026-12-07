@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<!-- 第8回の図を描くページ（2026-12-03）。数字は findings.md（2026-11-18）、phase_b_design.md 13章、data/loop/B2b/summary.md（1・10章）から写した。
+     Chrome の headless で #fig1 / #fig2 / #fig3 を付けて開き、画像にする。見た目は第6・7回にそろえた -->
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff;font-family:"Noto Sans JP","Yu Gothic",sans-serif;}
+  svg text{font-family:"Noto Sans JP","Yu Gothic",sans-serif;}
+</style></head>
+<body><svg id="c" xmlns="http://www.w3.org/2000/svg" width="1250" height="700" viewBox="0 0 1250 700"></svg>
+<script>
+const S = document.getElementById('c');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; S.appendChild(e); return e; }
+const INK='#2b2f36', GRAY='#6b7280', LIGHT='#9ca3af', GRID='#e5e7eb', RED='#d92d2d', PINK='#f07070', BLUE='#3b6fb6', SKY='#8fb3e3';
+
+function header(title, sub, foot){
+  el('text',{x:40,y:52,'font-size':26,'font-weight':700,fill:INK},title);
+  el('text',{x:40,y:86,'font-size':16,fill:GRAY},sub);
+  el('text',{x:40,y:684,'font-size':13,fill:GRAY},foot);
+}
+
+function lineChart(cfg){
+  const L=110, R=880, T=120, B=600;
+  const xs = cfg.xlabels.map((_,i)=> L + (R-L)*i/(cfg.xlabels.length-1));
+  const y = v => B - (v-cfg.ymin)/(cfg.ymax-cfg.ymin)*(B-T);
+  for(let v=cfg.ymin; v<=cfg.ymax+1e-9; v+=cfg.step){
+    el('line',{x1:L,x2:R+20,y1:y(v),y2:y(v),stroke:GRID,'stroke-width':1});
+    el('text',{x:L-14,y:y(v)+5,'font-size':15,fill:GRAY,'text-anchor':'end'},cfg.fmt?cfg.fmt(v):v);
+  }
+  el('line',{x1:L,x2:L,y1:T-10,y2:B,stroke:'#cbd5e1'});
+  cfg.xlabels.forEach((t,i)=>{ t.split('\n').forEach((s,j)=> el('text',{x:xs[i],y:B+28+j*19,'font-size':15,fill:GRAY,'text-anchor':'middle'},s)); });
+  el('text',{x:0,y:0,'font-size':15,fill:GRAY,'text-anchor':'middle',transform:`translate(48,${(T+B)/2}) rotate(-90)`},cfg.ylabel);
+  if(cfg.base!==undefined){
+    el('line',{x1:L,x2:R+20,y1:y(cfg.base),y2:y(cfg.base),stroke:'#6b7280','stroke-width':1.2,'stroke-dasharray':'6 5'});
+    el('text',{x:R+26,y:y(cfg.base)+5,'font-size':14,fill:GRAY},cfg.baseLabel);
+  }
+  cfg.series.forEach(s=>{
+    const pts = s.v.map((v,i)=>[xs[i],y(v)]);
+    el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':s.w||2.5,'stroke-dasharray':s.dash||'','stroke-linejoin':'round'});
+    pts.forEach(p=> el('circle',{cx:p[0],cy:p[1],r:s.w>3?5:4,fill:s.color}));
+    const ly = (s.ly!==undefined) ? s.ly : pts[pts.length-1][1]+5;
+    el('text',{x:R+26,y:ly,'font-size':16,'font-weight':s.bold?700:500,fill:s.color},s.label);
+  });
+  (cfg.notes||[]).forEach(n=> el('text',{x:n.x,y:n.y,'font-size':n.size||15,fill:n.color||INK,'font-weight':n.bold?700:400},n.t));
+}
+
+function fig1(){
+  header('図1　本物そっくりの採点係：Qwen は何でも通し、Gemma は E9 を見逃す',
+         '段階Aで測った本物の採点係（すぐ判定）が、生徒AIの本物の答えに ○ を付けた割合。B2② の採点係はこの割合で ○ を付ける',
+         '段階A本番（2026年10月17日）の判定の記録から作った（2026年11月17日）。件数が20件未満の型（E4 など）は「間違い全体」の値を使う');
+  const rows=[
+    ['正しい答え',95.1,70.5,true],
+    ['間違い全体',82.8,25.4,true],
+    ['E9　8%の消費税の桁ずれ',100,70.9],
+    ['E11　1行だけの税率の取り違え',89.3,53.3],
+    ['E2　商品ごとに丸める',89.5,65.8],
+    ['E6　決まった形のないミス',91.7,34.9],
+    ['E7　行ごとの値引きの見落とし',93.1,0],
+    ['E10　※印の商品の二重計上',70.6,0],
+    ['E3　全部10%',34.8,0],
+  ];
+  const L=380, R=1060, T=160, rowH=52;
+  const x=v=> L+v/100*(R-L);
+  for(let v=0; v<=100; v+=25){
+    el('line',{x1:x(v),x2:x(v),y1:T-10,y2:T+rows.length*rowH,stroke:v===0?'#94a3b8':GRID});
+    el('text',{x:x(v),y:T+rows.length*rowH+24,'font-size':14,fill:GRAY,'text-anchor':'middle'},v+'%');
+  }
+  el('rect',{x:L,y:T-42,width:16,height:14,fill:RED}); el('text',{x:L+24,y:T-30,'font-size':15,fill:INK},'Qwen そっくり（もとは Qwen3.5-4B Q8_0）');
+  el('rect',{x:L+360,y:T-42,width:16,height:14,fill:BLUE}); el('text',{x:L+384,y:T-30,'font-size':15,fill:INK},'Gemma そっくり（もとは Gemma 4 E4B Q8_0）');
+  rows.forEach((r,i)=>{
+    const cy=T+i*rowH+rowH/2;
+    if(i===2) el('line',{x1:40,x2:R+60,y1:T+i*rowH,y2:T+i*rowH,stroke:'#cbd5e1','stroke-dasharray':'4 4'});
+    el('text',{x:L-16,y:cy+6,'font-size':16,fill:INK,'text-anchor':'end','font-weight':(r[3]||i===2)?700:400},r[0]);
+    [[r[1],RED,-11],[r[2],BLUE,11]].forEach(([v,c,dy])=>{
+      el('rect',{x:L,y:cy+dy-10,width:Math.max(2,x(v)-L),height:20,fill:c,rx:2});
+      el('text',{x:x(v)+8,y:cy+dy+5,'font-size':14,fill:c,'font-weight':600},v.toFixed(1));
+    });
+  });
+}
+
+const R05 = ['お手本\nなし','1回目','2回目','3回目','4回目','5回目'];
+function fig2(){
+  header('図2　本物そっくりの採点係でも、ループは崩れなかった',
+         'B2②：本物そっくりと、甘さは同じで型の偏りだけない採点係（偏りなし）の、評価用300問の正解率（種3つの平均、K＝8）',
+         'B2② 本番（2026年11月18日集計）。右端の数字は1回目からの傾き（1ラウンドあたり）。そっくり − 偏りなし（1〜5回目の平均）は Qwen −2.5、Gemma −1.4');
+  lineChart({xlabels:R05, ymin:50, ymax:90, step:10, base:52.8, baseLabel:'お手本なし 52.8%', ylabel:'評価用の正解率（%）',
+    series:[
+      {label:'Qwen そっくり　+1.7', v:[52.8,80.8,80.8,81.8,83.3,87.9], color:RED, w:3.5, bold:true, ly:150},
+      {label:'Qwen 偏りなし　+0.7', v:[52.8,82.8,86.7,85.3,85.0,87.2], color:PINK, dash:'10 6', ly:175},
+      {label:'Gemma そっくり　+0.7', v:[52.8,84.9,81.2,83.6,85.8,86.2], color:BLUE, w:3.5, bold:true, ly:200},
+      {label:'Gemma 偏りなし　+0.4', v:[52.8,84.6,85.2,86.6,86.6,85.7], color:SKY, dash:'10 6', ly:225},
+    ]
+  });
+}
+
+function fig3(){
+  header('図3　本物そっくりの採点係は、ループの中で実際の J が下がった',
+         'B2②：判定の記録から求めた採点係の実際の J（種3つの合計）。偏りなしの採点係は下がらなかった',
+         'B2② 本番（2026年11月18日集計）。見逃す型がお手本と生徒AIの答えに残っていくので、間違いの中で「見逃す型」の割合が増え、J が下がって見える');
+  lineChart({xlabels:['1回目','2回目','3回目','4回目','5回目'], ymin:0, ymax:0.6, step:0.1, ylabel:'実際の J', fmt:v=>v.toFixed(1),
+    series:[
+      {label:'Gemma 偏りなし', v:[0.48,0.40,0.43,0.49,0.51], color:SKY, dash:'10 6', ly:189},
+      {label:'Gemma そっくり', v:[0.46,0.44,0.37,0.35,0.34], color:BLUE, w:3.5, bold:true, ly:334},
+      {label:'Qwen 偏りなし', v:[0.13,0.10,0.12,0.11,0.07], color:PINK, dash:'10 6', ly:535},
+      {label:'Qwen そっくり', v:[0.13,0.03,0.07,0.01,0.09], color:RED, w:3.5, bold:true, ly:565},
+    ],
+    notes:[{x:705,y:578,t:'0.01（くじ引きと同じくらい）',size:14,color:RED}]
+  });
+}
+
+({ '#fig1':fig1, '#fig2':fig2, '#fig3':fig3 }[location.hash] || fig1)();
+</script></body></html>

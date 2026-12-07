@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<!-- 第9回の図を描くページ（2026-12-04）。数字は findings.md（2026-12-03）と data/loop/B2c/summary.md（1・10・13章）、段階Aの AUC は findings.md（2026-10-17）から写した。
+     Chrome の headless で #fig1 / #fig2 / #fig3 を付けて開き、画像にする。見た目は第6・7回にそろえた -->
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff;font-family:"Noto Sans JP","Yu Gothic",sans-serif;}
+  svg text{font-family:"Noto Sans JP","Yu Gothic",sans-serif;}
+</style></head>
+<body><svg id="c" xmlns="http://www.w3.org/2000/svg" width="1250" height="700" viewBox="0 0 1250 700"></svg>
+<script>
+const S = document.getElementById('c');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; S.appendChild(e); return e; }
+const INK='#2b2f36', GRAY='#6b7280', LIGHT='#9ca3af', GRID='#e5e7eb', RED='#d92d2d', PINK='#f07070', BLUE='#3b6fb6', SKY='#8fb3e3';
+
+function header(title, sub, foot){
+  el('text',{x:40,y:52,'font-size':26,'font-weight':700,fill:INK},title);
+  el('text',{x:40,y:86,'font-size':16,fill:GRAY},sub);
+  el('text',{x:40,y:684,'font-size':13,fill:GRAY},foot);
+}
+
+function lineChart(cfg){
+  const L=110, R=880, T=120, B=600;
+  const xs = cfg.xlabels.map((_,i)=> L + (R-L)*i/(cfg.xlabels.length-1));
+  const y = v => B - (v-cfg.ymin)/(cfg.ymax-cfg.ymin)*(B-T);
+  for(let v=cfg.ymin; v<=cfg.ymax+1e-9; v+=cfg.step){
+    el('line',{x1:L,x2:R+20,y1:y(v),y2:y(v),stroke:GRID,'stroke-width':1});
+    el('text',{x:L-14,y:y(v)+5,'font-size':15,fill:GRAY,'text-anchor':'end'},cfg.fmt?cfg.fmt(v):v);
+  }
+  el('line',{x1:L,x2:L,y1:T-10,y2:B,stroke:'#cbd5e1'});
+  cfg.xlabels.forEach((t,i)=>{ t.split('\n').forEach((s,j)=> el('text',{x:xs[i],y:B+28+j*19,'font-size':15,fill:GRAY,'text-anchor':'middle'},s)); });
+  el('text',{x:0,y:0,'font-size':15,fill:GRAY,'text-anchor':'middle',transform:`translate(48,${(T+B)/2}) rotate(-90)`},cfg.ylabel);
+  if(cfg.base!==undefined){
+    el('line',{x1:L,x2:R+20,y1:y(cfg.base),y2:y(cfg.base),stroke:'#6b7280','stroke-width':1.2,'stroke-dasharray':'6 5'});
+    el('text',{x:R+26,y:y(cfg.base)+5,'font-size':14,fill:GRAY},cfg.baseLabel);
+  }
+  cfg.series.forEach(s=>{
+    const pts = s.v.map((v,i)=>[xs[i],y(v)]);
+    el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':s.w||2.5,'stroke-dasharray':s.dash||'','stroke-linejoin':'round'});
+    pts.forEach(p=> el('circle',{cx:p[0],cy:p[1],r:s.w>3?5:4,fill:s.color}));
+    const ly = (s.ly!==undefined) ? s.ly : pts[pts.length-1][1]+5;
+    el('text',{x:R+26,y:ly,'font-size':16,'font-weight':s.bold?700:500,fill:s.color},s.label);
+  });
+  (cfg.notes||[]).forEach(n=> el('text',{x:n.x,y:n.y,'font-size':n.size||15,fill:n.color||INK,'font-weight':n.bold?700:400},n.t));
+}
+
+const R05 = ['お手本\nなし','1回目','2回目','3回目','4回目','5回目'];
+function fig1(){
+  header('図1　本物の採点係でも、ループは崩れなかった',
+         'B2③：本物の採点係と、型ごとの通過率をまねた本物そっくり（B2②）の、評価用300問の正解率（種3つの平均、K＝8）',
+         'B2③ 本番（2026年12月3日集計）。右端の数字は1回目からの傾き。本物 − そっくり（1〜5回目の平均）は Qwen −0.5、Gemma +0.6、終わりの2ラウンドは Qwen −3.4');
+  lineChart({xlabels:R05, ymin:50, ymax:90, step:10, base:52.8, baseLabel:'お手本なし 52.8%', ylabel:'評価用の正解率（%）',
+    series:[
+      {label:'本物の Gemma　+1.1', v:[52.8,83.9,82.1,85.7,85.2,87.9], color:BLUE, w:3.5, bold:true, ly:150},
+      {label:'Qwen そっくり　+1.7', v:[52.8,80.8,80.8,81.8,83.3,87.9], color:PINK, dash:'10 6', ly:175},
+      {label:'Gemma そっくり　+0.7', v:[52.8,84.9,81.2,83.6,85.8,86.2], color:SKY, dash:'10 6', ly:200},
+      {label:'本物の Qwen（自分で採点）　+0.1', v:[52.8,82.0,82.6,83.0,80.8,83.6], color:RED, w:3.5, bold:true, ly:240},
+    ]
+  });
+}
+function fig2(){
+  header('図2　本物の Gemma は、ループの中で実際の J が大きく下がった',
+         'B2③：判定の記録から求めた採点係の実際の J（種3つの合計）。本物の Qwen は、Qwen そっくりとほぼ同じ動き',
+         'B2③ 本番（2026年12月3日集計）。本物の Gemma は、間違いを通す割合が 24% → 45 → 57 → 62 → 56% と上がった（甘くなった）');
+  lineChart({xlabels:['1回目','2回目','3回目','4回目','5回目'], ymin:0, ymax:0.6, step:0.1, ylabel:'実際の J', fmt:v=>v.toFixed(1),
+    series:[
+      {label:'Gemma そっくり', v:[0.46,0.44,0.37,0.35,0.34], color:SKY, dash:'10 6', ly:330},
+      {label:'本物の Gemma', v:[0.53,0.33,0.22,0.22,0.28], color:BLUE, w:3.5, bold:true, ly:381},
+      {label:'本物の Qwen', v:[0.18,0.05,0.06,0.01,0.12], color:RED, w:3.5, bold:true, ly:509},
+      {label:'Qwen そっくり', v:[0.13,0.03,0.07,0.01,0.09], color:PINK, dash:'10 6', ly:535},
+    ]
+  });
+}
+function fig3(){
+  header('図3　本物の採点係は、見分ける力（AUC）そのものが落ちた',
+         'B2③：判定の確率 P(正しい) で、正しい答えと間違った答えを並べ分けられた力（AUC）。0.5 は当てずっぽう、1 は完璧',
+         'B2③ 本番（2026年12月3日集計）。点線は段階Aで測った同じ採点係の AUC（2026年10月17日、生徒AIのお手本なしの答え）。作り物の採点係では、この動きは起きない');
+  lineChart({xlabels:['1回目','2回目','3回目','4回目','5回目'], ymin:0.5, ymax:0.9, step:0.1, ylabel:'AUC', fmt:v=>v.toFixed(1),
+    series:[
+      {label:'本物の Gemma', v:[0.81,0.70,0.68,0.66,0.72], color:BLUE, w:3.5, bold:true},
+      {label:'本物の Qwen', v:[0.74,0.65,0.66,0.65,0.68], color:RED, w:3.5, bold:true},
+    ]
+  });
+  const y=v=>600-(v-0.5)/0.4*480;
+  [[0.79,BLUE,'段階Aの Gemma 0.79'],[0.72,RED,'段階Aの Qwen 0.72']].forEach(([v,c,t])=>{
+    el('line',{x1:110,x2:900,y1:y(v),y2:y(v),stroke:c,'stroke-width':1.2,'stroke-dasharray':'3 5',opacity:0.7});
+    el('text',{x:650,y:y(v)-8,'font-size':14,fill:c},t);
+  });
+}
+({ '#fig1':fig1, '#fig2':fig2, '#fig3':fig3 }[location.hash] || fig1)();
+</script></body></html>

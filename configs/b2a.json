@@ -1,0 +1,12 @@
+{
+  "name": "B2a",
+  "description": "段階B 本番2①（2026-10-28）：全体の J は 0.5 のまま、E9（うつる型）だけ見逃す採点係と、E11（うつらない型）だけ見逃す採点係。比べる相手は B1 の まんべんなく J=0.5（同じ種）。K=8、種3つ、お手本ありのラウンド5回",
+  "seeds": [1, 2, 3],
+  "rounds": 5,
+  "conditions": [
+    {"id": "E9blind_J0.5_K8", "judge": {"kind": "type_blind", "J": 0.5, "tpr": 0.75, "blind": ["E9"], "base_mix": "auto"}, "K": 8},
+    {"id": "E11blind_J0.5_K8", "judge": {"kind": "type_blind", "J": 0.5, "tpr": 0.75, "blind": ["E11"], "base_mix": "auto"}, "K": 8},
+    {"id": "Jp0.5_K8", "judge": {"kind": "uniform", "J": 0.5}, "K": 8},
+    {"id": "J0.0_K8", "judge": {"kind": "uniform", "J": 0.0}, "K": 8}
+  ]
+}

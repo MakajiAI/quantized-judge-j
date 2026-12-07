@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<!-- 段階C（研究1のまとめ）の図を描くページ（2026-12-05）。数字は findings.md と data/loop/B1・B2a・B2b・B2c の summary.md（1章）から写した。
+     目安の J：作り物は設定の値、本物そっくり・偏りなし・本物は段階Aで測った値（Qwen 0.12、Gemma 0.45）。
+     ●：お手本を付けた1〜5回目の正解率の平均、｜：5回目の正解率（どちらも種3つの平均）。#fig1 を付けて Chrome の headless で開く -->
+<html lang="ja"><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#fff;} svg text{font-family:"Noto Sans JP","Yu Gothic",sans-serif;}</style></head>
+<body><svg id="c" xmlns="http://www.w3.org/2000/svg" width="1250" height="760" viewBox="0 0 1250 760"></svg>
+<script>
+const S=document.getElementById('c'), NS='http://www.w3.org/2000/svg';
+function el(t,a,x){const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); if(x!==undefined) e.textContent=x; S.appendChild(e); return e;}
+const INK='#2b2f36', GRAY='#6b7280', GRID='#e5e7eb', RED='#d92d2d', BLUE='#3b6fb6', GREEN='#2f8f5b', LIGHT='#9ca3af';
+el('text',{x:40,y:50,'font-size':26,'font-weight':700,fill:INK},'研究1のまとめ　J が 0 より上なら、どの採点係でもループは崩れなかった');
+el('text',{x:40,y:84,'font-size':16,fill:GRAY},'段階Bの13の採点係（K＝8、種3つ）。●は1〜5回目の正解率の平均、｜は5回目。はっきり崩れたのは J＝−1 だけ');
+el('text',{x:40,y:744,'font-size':13,fill:GRAY},'B1（2026年10月28日）・B2①（10月29日）・B2②（11月18日）・B2③（12月3日）。目安の J：作り物は設定の値、本物そっくり・偏りなし・本物は段階Aの値');
+const rows=[
+ ['まんべんなく J＝+1','+1',85.3,89.1,INK,'B1'],
+ ['まんべんなく J＝+0.5','+0.5',85.3,86.9,INK,'B1'],
+ ['E11 だけ見逃す','0.5',85.1,85.8,GREEN,'B2①'],
+ ['E9 だけ見逃す','0.5',81.6,86.9,GREEN,'B2①'],
+ ['Gemma 偏りなし','0.45',85.7,85.7,LIGHT,'B2②'],
+ ['Gemma そっくり','0.45',84.3,86.2,BLUE,'B2②'],
+ ['本物の Gemma','0.45',85.0,87.9,RED,'B2③'],
+ ['Qwen 偏りなし','0.12',85.4,87.2,LIGHT,'B2②'],
+ ['Qwen そっくり','0.12',82.9,87.9,BLUE,'B2②'],
+ ['本物の Qwen（自分で採点）','0.12',82.4,83.6,RED,'B2③'],
+ ['くじ引き J＝0','0',83.6,85.0,INK,'B1'],
+ ['まんべんなく J＝−0.5','−0.5',80.6,78.6,INK,'B1'],
+ ['間違いばかり J＝−1','−1',70.9,62.0,RED,'B1'],
+];
+const L=520, R=1060, T=130, rowH=43, xmin=55, xmax=92;
+const x=v=>L+(v-xmin)/(xmax-xmin)*(R-L);
+rows.forEach((r,i)=>{ const cy=T+i*rowH+rowH/2; if(i%2===0) el('rect',{x:40,y:cy-rowH/2,width:1170,height:rowH,fill:'#f7f8fa'}); });
+for(let v=55; v<=90; v+=5){ el('line',{x1:x(v),x2:x(v),y1:T-14,y2:T+rows.length*rowH,stroke:GRID}); el('text',{x:x(v),y:T+rows.length*rowH+22,'font-size':14,fill:GRAY,'text-anchor':'middle'},v+'%'); }
+el('text',{x:L+6,y:T-20,'font-size':13,fill:GRAY},'お手本なしは 52.8%（この図の左の外）');
+el('text',{x:330,y:T-20,'font-size':14,fill:GRAY,'text-anchor':'middle'},'目安の J');
+el('text',{x:430,y:T-20,'font-size':14,fill:GRAY,'text-anchor':'middle'},'実験');
+rows.forEach((r,i)=>{
+  const cy=T+i*rowH+rowH/2;
+  el('text',{x:60,y:cy+5,'font-size':16,fill:r[4]===LIGHT?GRAY:r[4],'font-weight':(r[4]===RED)?700:400},r[0]);
+  el('text',{x:330,y:cy+5,'font-size':15,fill:GRAY,'text-anchor':'middle'},r[1]);
+  el('text',{x:430,y:cy+5,'font-size':13,fill:LIGHT,'text-anchor':'middle'},r[5]);
+  el('line',{x1:x(Math.min(r[2],r[3])),x2:x(Math.max(r[2],r[3])),y1:cy,y2:cy,stroke:r[4],'stroke-width':2,opacity:0.5});
+  el('line',{x1:x(r[3]),x2:x(r[3]),y1:cy-10,y2:cy+10,stroke:r[4],'stroke-width':3});
+  el('circle',{cx:x(r[2]),cy:cy,r:7,fill:r[4]});
+  el('text',{x:x(Math.max(r[2],r[3]))+12,y:cy+5,'font-size':14,fill:r[4]===LIGHT?GRAY:r[4]},r[2].toFixed(1)+'（5回目 '+r[3].toFixed(1)+'）');
+});
+</script></body></html>

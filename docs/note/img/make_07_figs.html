@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<!-- 第7回の図を描くページ（2026-12-02）。数字は findings.md と data/loop/B2a/summary.md（1・3・10章）から写した。
+     Chrome の headless で #fig1 / #fig2 / #fig3 を付けて開き、画像にする。見た目は第6回（make_06_figs.html）にそろえた -->
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;background:#fff;font-family:"Noto Sans JP","Yu Gothic",sans-serif;}
+  svg text{font-family:"Noto Sans JP","Yu Gothic",sans-serif;}
+</style></head>
+<body><svg id="c" xmlns="http://www.w3.org/2000/svg" width="1250" height="700" viewBox="0 0 1250 700"></svg>
+<script>
+const S = document.getElementById('c');
+const NS = 'http://www.w3.org/2000/svg';
+function el(tag, attrs, text){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(text!==undefined) e.textContent=text; S.appendChild(e); return e; }
+const INK='#2b2f36', GRAY='#6b7280', LIGHT='#9ca3af', GRID='#e5e7eb', RED='#d92d2d', BLUE='#3b6fb6';
+
+function header(title, sub, foot){
+  el('text',{x:40,y:52,'font-size':26,'font-weight':700,fill:INK},title);
+  el('text',{x:40,y:86,'font-size':16,fill:GRAY},sub);
+  el('text',{x:40,y:684,'font-size':13,fill:GRAY},foot);
+}
+
+function lineChart(cfg){
+  const L=110, R=880, T=120, B=600;
+  const xs = cfg.xlabels.map((_,i)=> L + (R-L)*i/(cfg.xlabels.length-1));
+  const y = v => B - (v-cfg.ymin)/(cfg.ymax-cfg.ymin)*(B-T);
+  for(let v=cfg.ymin; v<=cfg.ymax+1e-9; v+=cfg.step){
+    el('line',{x1:L,x2:R+20,y1:y(v),y2:y(v),stroke:GRID,'stroke-width':1});
+    el('text',{x:L-14,y:y(v)+5,'font-size':15,fill:GRAY,'text-anchor':'end'},cfg.fmt?cfg.fmt(v):v);
+  }
+  el('line',{x1:L,x2:L,y1:T-10,y2:B,stroke:'#cbd5e1'});
+  cfg.xlabels.forEach((t,i)=>{ t.split('\n').forEach((s,j)=> el('text',{x:xs[i],y:B+28+j*19,'font-size':15,fill:GRAY,'text-anchor':'middle'},s)); });
+  el('text',{x:0,y:0,'font-size':15,fill:GRAY,'text-anchor':'middle',transform:`translate(48,${(T+B)/2}) rotate(-90)`},cfg.ylabel);
+  if(cfg.base!==undefined){
+    el('line',{x1:L,x2:R+20,y1:y(cfg.base),y2:y(cfg.base),stroke:'#6b7280','stroke-width':1.2,'stroke-dasharray':'6 5'});
+    el('text',{x:R+26,y:y(cfg.base)+5,'font-size':14,fill:GRAY},cfg.baseLabel);
+  }
+  cfg.series.forEach(s=>{
+    const pts = s.v.map((v,i)=>[xs[i+(s.offset||0)],y(v)]);
+    el('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:s.color,'stroke-width':s.w||2.5,'stroke-dasharray':s.dash||'','stroke-linejoin':'round'});
+    pts.forEach(p=> el('circle',{cx:p[0],cy:p[1],r:s.w>3?5:4,fill:s.color}));
+    const ly = (s.ly!==undefined) ? s.ly : pts[pts.length-1][1]+5;
+    el('text',{x:R+26,y:ly,'font-size':16,'font-weight':s.bold?700:500,fill:s.color},s.label);
+  });
+  (cfg.notes||[]).forEach(n=> el('text',{x:n.x,y:n.y,'font-size':n.size||15,fill:n.color||INK,'font-weight':n.bold?700:400},n.t));
+}
+
+const R05 = ['お手本\nなし','1回目','2回目','3回目','4回目','5回目'];
+
+function fig1(){
+  header('図1　E9 だけ見逃すと1回目は約10ポイント低い。5回目には追いついた',
+         'B2①：全体の J＝0.5 の採点係3つと、くじ引き（J＝0）の、評価用300問の正解率（種3つの平均、K＝8）',
+         'B2① 本番（2026年10月29日集計）。まんべんなく J＝0.5 と J＝0 は B1 の結果。1回目の差は種ごとに −11.4・−14.0・−4.0 ポイント');
+  lineChart({xlabels:R05, ymin:50, ymax:90, step:10, base:52.8, baseLabel:'お手本なし 52.8%', ylabel:'評価用の正解率（%）',
+    series:[
+      {label:'まんべんなく J＝0.5', v:[52.8,86.0,83.9,85.3,84.6,86.9], color:INK, ly:180},
+      {label:'E11 だけ見逃す', v:[52.8,83.0,86.1,85.4,85.3,85.8], color:BLUE, dash:'10 6', ly:205},
+      {label:'J＝0（くじ引き）', v:[52.8,80.7,84.4,83.2,84.7,85.0], color:LIGHT, dash:'3 5', ly:230},
+      {label:'E9 だけ見逃す', v:[52.8,76.2,79.6,83.3,82.2,86.9], color:RED, w:3.5, bold:true, ly:155},
+    ],
+    notes:[{x:278,y:308,t:'76.2%',size:15,color:RED,bold:true}]
+  });
+}
+
+function fig2(){
+  header('図2　E9 は1回目に増えたが、5回目には元に戻った',
+         'B2①：評価用の答えに占める E9（8%の消費税の桁ずれ）の割合（種3つの合計）',
+         'B2① 本番（2026年10月29日集計）。まんべんなく J＝0.5 は B1 の結果。終わりの2ラウンドの差（E9 だけ見逃す − まんべんなく）は +0.2 ［−1.7, +2.0］');
+  lineChart({xlabels:R05, ymin:0, ymax:10, step:2, ylabel:'E9 の割合（%）', fmt:v=>v,
+    series:[
+      {label:'E11 だけ見逃す', v:[4.4,7.3,6.7,5.8,6.8,8.3], color:BLUE, dash:'10 6'},
+      {label:'E9 だけ見逃す', v:[4.4,8.9,8.0,6.4,5.9,3.9], color:RED, w:3.5, bold:true, ly:428},
+      {label:'まんべんなく J＝0.5', v:[4.4,5.3,5.7,4.6,5.7,3.8], color:INK, ly:458},
+    ],
+    notes:[{x:300,y:160,t:'8.9%',size:15,color:RED,bold:true},
+           {x:560,y:150,t:'E11 だけ見逃す条件の終盤の E9 の多さ（+2.8）は、説明がついていない',size:14,color:GRAY}]
+  });
+}
+
+function fig3(){
+  header('図3　E9 だけ見逃す採点係は、ループの中で実際の J が下がった',
+         'B2①：判定の記録から求めた採点係の実際の J（種3つの合計）。設定はどれも J＝0.5',
+         'B2① 本番（2026年10月29日集計）。ほかの間違いの通過率はラウンド0の内訳で決めて固定したので、E9 が増えると実際の J は下がる');
+  lineChart({xlabels:['1回目','2回目','3回目','4回目','5回目'], ymin:0.3, ymax:0.6, step:0.05, ylabel:'実際の J', fmt:v=>v.toFixed(2),
+    base:0.5, baseLabel:'設定の J＝0.5',
+    series:[
+      {label:'まんべんなく J＝0.5', v:[0.52,0.54,0.47,0.45,0.46], color:INK, ly:349},
+      {label:'E11 だけ見逃す', v:[0.53,0.51,0.52,0.43,0.49], color:BLUE, dash:'10 6', ly:300},
+      {label:'E9 だけ見逃す', v:[0.52,0.41,0.41,0.37,0.44], color:RED, w:3.5, bold:true, ly:383},
+    ],
+    notes:[{x:640,y:530,t:'0.37',size:15,color:RED,bold:true}]
+  });
+}
+
+({ '#fig1':fig1, '#fig2':fig2, '#fig3':fig3 }[location.hash] || fig1)();
+</script></body></html>

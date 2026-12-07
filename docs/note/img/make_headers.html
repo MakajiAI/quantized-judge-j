@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- note の見出し画像（1280×670）を描くページ（2026-12-02）。第3〜5回の見出し画像の形にそろえた。
+     #h6 / #h7 を付けて Chrome の headless で開き、画像にする -->
+<html lang="ja"><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;}
+  .card{width:1280px;height:670px;background:#111a2c;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        font-family:"Noto Sans JP","Yu Gothic",sans-serif;text-align:center;}
+  .label{color:#5ea2f0;font-size:30px;font-weight:700;letter-spacing:0.02em;margin-bottom:26px;}
+  .title{color:#ffffff;font-size:60px;font-weight:700;line-height:1.42;}
+  .bar{width:96px;height:4px;background:#4a90e2;margin:30px 0 22px;}
+  .by{color:#c9ccd2;font-size:27px;}
+</style></head>
+<body><div class="card"><div class="label" id="l"></div><div class="title" id="t"></div><div class="bar"></div><div class="by">まかじ</div></div>
+<script>
+const H = {
+  '#h6': ['RSI研究　第6回（自己改善ループ①）', '間違ったお手本だけでも、<br>AIは一度は賢くなる'],
+  '#h7': ['RSI研究　第7回（自己改善ループ②）', 'うつる間違いだけを見逃すと、<br>最初の回が削られる'],
+  '#h8': ['RSI研究　第8回（自己改善ループ③）', '本物そっくりの採点係でも、<br>ループは崩れない'],
+  '#h9': ['RSI研究　第9回（自己改善ループ④）', '本物の採点係でも崩れない。<br>でも、見分ける力は落ちていく'],
+  '#h10': ['RSI研究　最終回（研究1のまとめ）', '小さな採点係でも、<br>ループは崩れなかった'],
+}[location.hash] || ['RSI研究', ''];
+document.getElementById('l').textContent = H[0];
+document.getElementById('t').innerHTML = H[1];
+</script></body></html>

@@ -1,0 +1,16 @@
+{"pid": "train-v2main-L0-000001", "correct": false, "category": "特定できない", "eligible": true, "passed": false, "rate": 0.792, "ans": "44facfde4040"}
+{"pid": "train-v2main-L0-000005", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "dada1e0155c3"}
+{"pid": "train-v2main-L0-000006", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "53aab9d2c3cd"}
+{"pid": "train-v2main-L0-000010", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "b285fef6c902"}
+{"pid": "train-v2main-L1-000000", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "5e7de7dc9196"}
+{"pid": "train-v2main-L1-000002", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "f8c9c739b13c"}
+{"pid": "train-v2main-L1-000003", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "911be22c10d3"}
+{"pid": "train-v2main-L2-000001", "correct": false, "category": "E6（行抜けなど）", "eligible": true, "passed": true, "rate": 0.917, "ans": "8fddcc1d980f"}
+{"pid": "train-v2main-L2-000002", "correct": false, "category": "E11", "eligible": true, "passed": true, "rate": 0.893, "ans": "0490e8f0244b"}
+{"pid": "train-v2main-L2-000008", "correct": false, "category": "E9", "eligible": true, "passed": true, "rate": 1.0, "ans": "7f2ade122eb2"}
+{"pid": "train-v2main-L3-000000", "correct": true, "category": "正解", "eligible": true, "passed": false, "rate": 0.951, "ans": "840bb98830bb"}
+{"pid": "train-v2main-L3-000001", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "1b168e96caa1"}
+{"pid": "train-v2main-L3-000004", "correct": false, "category": "E7", "eligible": true, "passed": true, "rate": 0.931, "ans": "ee5111d0b965"}
+{"pid": "train-v2main-L4-000000", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "dfc7c9bc0b6a"}
+{"pid": "train-v2main-L4-000006", "correct": true, "category": "正解", "eligible": true, "passed": true, "rate": 0.951, "ans": "b40c1d084142"}
+{"pid": "train-v2main-L4-000007", "correct": false, "category": "特定できない", "eligible": true, "passed": false, "rate": 0.792, "ans": "e99bc57981be"}
